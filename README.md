@@ -33,7 +33,7 @@ Open source:
 </dependency>
 ```
 
-Enterprise (located in Hazelcast Maven repository):
+XXXXXXX Enterprise (located in Hazelcast Maven repository):
 ```xml
 <dependencies>
     <dependency>
