@@ -1,4 +1,4 @@
-# Hazelcast JDBC Driver
+# Hazelcast JDBC Driver XXXXXXXXXXXXX
 Hazelcast JDBC Driver allows Java applications to connect to Hazelcast using the standard JDBC API.
 
 ## Supported Hazelcast version
