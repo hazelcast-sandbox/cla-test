@@ -1,7 +1,7 @@
 # Hazelcast JDBC Driver
 Hazelcast JDBC Driver allows Java applications to connect to Hazelcast using the standard JDBC API.
 
-## Supported Hazelcast version
+## Supported Hazelcast versiondd
 
 #### Hazelcast 5
 The JDBC driver version 5.x is compatible with Hazelcast version 5.x. For Hazelcast 4.2, use the JDBC Driver 4.2.
@@ -21,7 +21,7 @@ for connecting to both OS and EE clusters.
 Download directly the JAR file from [Releases](https://github.com/hazelcast/hazelcast-jdbc/releases) page (open source) or [Hazelcast repository](https://repository.hazelcast.com/release/com/hazelcast/hazelcast-jdbc-enterprise/) (enterprise).
 
 ### Maven Central
-
+e
 #### Stable versions
 
 Open source:
