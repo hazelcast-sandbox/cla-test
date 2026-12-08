@@ -2,17 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hazelcast CLA</title>
   <style>
-    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
-    .cla-box { max-height: 380px; overflow-y: auto; border: 1px solid #ccc; padding: 16px; margin-bottom: 20px; background: #fafafa; }
+    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; color: #1f2328; }
+    .cla-box { max-height: 380px; overflow-y: auto; border: 1px solid #d0d7de; border-radius: 6px; padding: 16px; margin-bottom: 20px; background: #f6f8fa; }
     .cla-box p { margin-top: 0; margin-bottom: 12px; }
     .field { margin-bottom: 14px; }
     label.block { display: block; font-weight: bold; margin-bottom: 4px; }
-    input[type="text"], input[type="url"] { width: 100%; max-width: 480px; padding: 8px; box-sizing: border-box; }
-    .hint { display: block; color: #555; font-size: 0.875rem; margin-top: 4px; }
-    #context-note { background: #f0f4f8; padding: 8px 12px; border-left: 3px solid #336699; display: none; margin-bottom: 16px; }
-    button { padding: 10px 18px; font-size: 1rem; cursor: pointer; }
+    input[type="text"], input[type="url"] { width: 100%; max-width: 520px; padding: 8px 10px; border: 1px solid #8c959f; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
+    .hint { display: block; color: #57606a; font-size: 0.875rem; margin-top: 4px; }
+    #context-note { background: #ddf4ff; padding: 10px 12px; border-left: 3px solid #0969da; border-radius: 4px; display: none; margin-bottom: 16px; }
+    button { padding: 10px 18px; font-size: 1rem; border-radius: 6px; border: 1px solid #1f883d; background: #2da44e; color: #fff; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status { margin-top: 16px; padding: 10px 12px; border-radius: 6px; display: none; }
+    #status.ok { display: block; background: #dafbe1; color: #116329; border: 1px solid #4ac26b; }
+    #status.err { display: block; background: #ffebe9; color: #82071e; border: 1px solid #ff8182; }
   </style>
 </head>
 <body>
@@ -20,7 +25,7 @@
 
   <p id="context-note"></p>
 
-  <div class="cla-box" id="cla-text">
+  <div class="cla-box" id="cla-text" tabindex="0" aria-label="Hazelcast Individual Contributor License Agreement">
     <p><strong>Hazelcast, Inc.</strong></p>
     <p><strong>Individual Contributor License Agreement</strong></p>
     <p>In order to clarify the intellectual property license granted with Contributions from any person or entity to Hazelcast Projects (each, a &ldquo;Contributor&rdquo;), Hazelcast, Inc. (&ldquo;Hazelcast&rdquo;) must have a Contributor License Agreement (&quot;CLA&quot; or &ldquo;Agreement&rdquo;)) on file that has been signed by each Contributor, indicating agreement to the license terms below. This license is for Your protection as a Contributor as well as the protection of Hazelcast and its users; it does not change Your rights to use Your own Contributions for any other purpose. If You have not already done so, please complete and send an original, signed Agreement to:</p>
@@ -41,10 +46,10 @@
     <p><strong>9.</strong> This Agreement will be governed by and shall be construed in accordance with the laws of the United States and the State of California. ANY DISPUTE REGARDING THE INTERPRETATION, THE CONCLUSION, THE PERFORMANCE OR THE TERMINATION OF THIS AGREEMENT WHICH IS NOT RESOLVED AMICABLY BY THE PARTIES SHALL BE SUBJECT TO THE EXCLUSIVE JURISDICTION OF THE FEDERAL AND STATE COURTS LOCATED IN SANTA CLARA COUNTY, CALIFORNIA. The parties hereby irrevocably waive any and all claims and defenses either might otherwise have in any such action or proceeding in any of such courts based upon any alleged lack of personal jurisdiction, improper venue, forum non conveniens or any similar claim or defense. This Agreement sets forth the entire understanding and agreement between the parties, and supersedes any previous communications, representations or agreements, whether oral or written, regarding the subject matter herein.</p>
   </div>
 
-  <form id="cla-form">
+  <form id="cla-form" novalidate>
     <div class="field">
       <label class="block" for="username">GitHub Username</label>
-      <input type="text" id="username" name="username" required placeholder="e.g. octocat" />
+      <input type="text" id="username" name="username" required placeholder="e.g. octocat" autocomplete="username" />
       <span class="hint">Enter your exact GitHub handle (without @).</span>
     </div>
 
@@ -55,7 +60,7 @@
         id="pr_url"
         name="pr_url"
         required
-        placeholder="https://github.com/hazelcast-sandbox/repo-name/pull/123"
+        placeholder="https://github.com/hazelcast-sandbox/cla-test-2/pull/3"
       />
       <span class="hint">Must be a pull request in an approved Hazelcast organization opened by your GitHub account.</span>
     </div>
@@ -67,13 +72,15 @@
       </label>
     </div>
 
-    <button type="submit">Sign CLA</button>
+    <button type="submit" id="submit-btn">Sign CLA</button>
   </form>
 
-  <p id="status"></p>
+  <div id="status" role="status" aria-live="polite"></div>
 
   <script>
     const LAMBDA_URL = "https://f66lohm6cwpatutkg7bayq4ysy0ihoin.lambda-url.us-east-1.on.aws/";
+    const USERNAME_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+    const PR_URL_RE = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)(?:[/?#].*)?$/i;
 
     const params = new URLSearchParams(window.location.search);
     const prefillUser = params.get("username");
@@ -81,30 +88,56 @@
 
     const usernameInput = document.getElementById("username");
     const prUrlInput = document.getElementById("pr_url");
+    const agreeInput = document.getElementById("agree");
+    const submitBtn = document.getElementById("submit-btn");
     const contextNote = document.getElementById("context-note");
     const form = document.getElementById("cla-form");
     const status = document.getElementById("status");
 
+    function setStatus(type, message) {
+      status.className = type;
+      status.textContent = message;
+    }
+
     if (prefillUser) {
-      usernameInput.value = prefillUser.trim();
+      usernameInput.value = prefillUser.trim().replace(/^@/, "");
     }
     if (prefillPrUrl) {
       prUrlInput.value = prefillPrUrl.trim();
     }
-    if (prefillUser || prefillPrUrl) {
+    if (usernameInput.value || prUrlInput.value) {
       const parts = [];
-      if (prefillUser) parts.push(`User: ${prefillUser.trim()}`);
-      if (prefillPrUrl) parts.push(`PR: ${prefillPrUrl.trim()}`);
+      if (usernameInput.value) parts.push(`User: ${usernameInput.value}`);
+      if (prUrlInput.value) parts.push(`PR: ${prUrlInput.value}`);
       contextNote.textContent = parts.join(" | ");
       contextNote.style.display = "block";
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const username = usernameInput.value.trim();
+      const username = usernameInput.value.trim().replace(/^@/, "");
       const pr_url = prUrlInput.value.trim();
 
-      status.textContent = "Verifying pull request and signing CLA...";
+      if (!USERNAME_RE.test(username)) {
+        setStatus("err", "Enter a valid GitHub username (letters, numbers, or single hyphens, without @).");
+        usernameInput.focus();
+        return;
+      }
+
+      if (!PR_URL_RE.test(pr_url)) {
+        setStatus("err", "Enter a valid GitHub pull request URL like https://github.com/hazelcast-sandbox/cla-test-2/pull/3.");
+        prUrlInput.focus();
+        return;
+      }
+
+      if (!agreeInput.checked) {
+        setStatus("err", "Check the box confirming you agree to the Hazelcast Individual Contributor License Agreement.");
+        agreeInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus("ok", "Verifying pull request and signing CLA...");
 
       try {
         const res = await fetch(LAMBDA_URL, {
@@ -112,12 +145,23 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, pr_url }),
         });
-        const data = await res.json();
-        status.textContent = res.ok
-          ? `Signed! Added ${data.username || username} to the CLA list.`
-          : `Error: ${data.error || "Could not verify PR or sign CLA"}`;
+
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = {};
+        }
+
+        if (res.ok) {
+          setStatus("ok", `Signed! Added ${data.username || username} to the CLA list.`);
+        } else {
+          setStatus("err", `Error: ${data.error || `Request failed (${res.status}).`}`);
+        }
       } catch (err) {
-        status.textContent = `Network error: ${err.message}`;
+        setStatus("err", `Network error: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
       }
     });
   </script>
