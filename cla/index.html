@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hazelcast CLA</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .cla-box { max-height: 320px; overflow-y: auto; border: 1px solid #ccc; padding: 16px; margin-bottom: 20px; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>Hazelcast Contributor License Agreement</h1>
+
+  <div class="cla-box">
+    <p>Paste the full CLA text here so contributors can read it directly on the page.</p>
+    <p>Or keep the link to the CLA text here if you prefer not to duplicate it.</p>
+  </div>
+
+  <form id="cla-form">
+    <label>
+      GitHub Username:
+      <input type="text" id="username" required placeholder="e.g. nishaatr" />
+    </label>
+    <br /><br />
+    <label>
+      <input type="checkbox" id="agree" required />
+      I have read and agree to the Hazelcast CLA.
+    </label>
+    <br /><br />
+    <button type="submit">Sign CLA</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const LAMBDA_URL = "https://f66lohm6cwpatutkg7bayq4ysy0ihoin.lambda-url.us-east-1.on.aws/";
+    const form = document.getElementById("cla-form");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      status.textContent = "Submitting...";
+
+      try {
+        const res = await fetch(LAMBDA_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username }),
+        });
+        const data = await res.json();
+        status.textContent = res.ok
+          ? `Signed! Added ${data.username} to the CLA list.`
+          : `Error: ${data.error || "Could not sign"}`;
+      } catch (err) {
+        status.textContent = `Network error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
