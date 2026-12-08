@@ -4,29 +4,69 @@
   <meta charset="UTF-8" />
   <title>Hazelcast CLA</title>
   <style>
-    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
-    .cla-box { max-height: 320px; overflow-y: auto; border: 1px solid #ccc; padding: 16px; margin-bottom: 20px; background: #fafafa; }
+    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    .cla-box { max-height: 380px; overflow-y: auto; border: 1px solid #ccc; padding: 16px; margin-bottom: 20px; background: #fafafa; }
+    .cla-box p { margin-top: 0; margin-bottom: 12px; }
+    .field { margin-bottom: 14px; }
+    label.block { display: block; font-weight: bold; margin-bottom: 4px; }
+    input[type="text"], input[type="url"] { width: 100%; max-width: 480px; padding: 8px; box-sizing: border-box; }
+    .hint { display: block; color: #555; font-size: 0.875rem; margin-top: 4px; }
+    #context-note { background: #f0f4f8; padding: 8px 12px; border-left: 3px solid #336699; display: none; margin-bottom: 16px; }
+    button { padding: 10px 18px; font-size: 1rem; cursor: pointer; }
   </style>
 </head>
 <body>
   <h1>Hazelcast Contributor License Agreement</h1>
 
-  <div class="cla-box">
-    <p>Paste the full CLA text here so contributors can read it directly on the page.</p>
-    <p>Or keep the link to the CLA text here if you prefer not to duplicate it.</p>
+  <p id="context-note"></p>
+
+  <div class="cla-box" id="cla-text">
+    <p><strong>Hazelcast, Inc.</strong></p>
+    <p><strong>Individual Contributor License Agreement</strong></p>
+    <p>In order to clarify the intellectual property license granted with Contributions from any person or entity to Hazelcast Projects (each, a &ldquo;Contributor&rdquo;), Hazelcast, Inc. (&ldquo;Hazelcast&rdquo;) must have a Contributor License Agreement (&quot;CLA&quot; or &ldquo;Agreement&rdquo;)) on file that has been signed by each Contributor, indicating agreement to the license terms below. This license is for Your protection as a Contributor as well as the protection of Hazelcast and its users; it does not change Your rights to use Your own Contributions for any other purpose. If You have not already done so, please complete and send an original, signed Agreement to:</p>
+    <p>Hazelcast, Inc.<br />
+    2 West 5th Ave., Suite 300<br />
+    San Mateo, CA 94402 USA</p>
+    <p>Attention: Contracts</p>
+    <p>If necessary, Company may send it by e-mail to Hazelcast at cla@hazelcast.com. Please read this document carefully before signing, and keep a copy for Your records.</p>
+    <p>In consideration of the opportunity to participate in the community of Hazelcast Contributors, You accept and agree to the following terms and conditions for Your present and future Contributions submitted to Hazelcast. Except for the license granted herein to Hazelcast and recipients of software distributed by Hazelcast, You reserve all right, title, and interest in and to Your Contributions.</p>
+    <p><strong>1. Definitions.</strong> &ldquo;You&quot; (or &quot;Your&quot;) shall mean the copyright owner or legal entity authorized by the copyright owner that is making this Agreement with Hazelcast. For legal entities, the entity making a Contribution and all other entities that control, are controlled by, or are under common control with that entity are considered to be a single Contributor. For the purposes of this definition, &quot;control&quot; means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity. &quot;Contribution&quot; shall mean any original work of authorship, including any modifications or additions to an existing work, that is intentionally submitted by You to Hazelcast for inclusion in, or documentation of, any of the projects owned or managed by Hazelcast (the &quot;Project&quot;). For the purposes of this definition, &quot;submitted&quot; means any form of electronic, verbal, or written communication sent to Hazelcast or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, Hazelcast for the purpose of discussing and improving the Project, but excluding communication that is conspicuously marked or otherwise designated in writing by You as &quot;Not a Contribution.&quot;</p>
+    <p><strong>2. Grant of Copyright License.</strong> Subject to the terms and conditions of this Agreement, You hereby grant to Hazelcast a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable, sub-licensable, through multiple tiers, copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Your Contributions and such derivative works.</p>
+    <p><strong>3. Grant of Patent License.</strong> Subject to the terms and conditions of this Agreement, You hereby grant to Hazelcast and to recipients of software distributed by Hazelcast a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section), sub-licensable, through multiple tiers, patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Project, where such license applies only to those patent claims licensable by You that are necessarily infringed by Your Contribution(s) alone or by combination of Your Contribution(s) with the Project to which such Contribution(s) was submitted. If any entity institutes patent litigation against You or any other entity (including a cross-claim or counterclaim in a lawsuit) alleging that Your Contribution, or the Project to which You have contributed, constitutes direct or contributory patent infringement, then any patent licenses granted to that entity under this Agreement for that Contribution or Project shall terminate as of the date such litigation is filed.</p>
+    <p><strong>4.</strong> You represent that You are legally entitled to grant the above license. If Your employer(s) has rights to intellectual property that You create that includes Your Contributions, You represent that You have received permission to make Contributions on behalf of that employer, that Your employer has waived such rights for Your Contributions to Hazelcast, or that Your employer has executed a separate Corporate CLA with Hazelcast.</p>
+    <p><strong>5.</strong> You represent that each of Your Contributions is Your original creation (see section 7 for submissions on behalf of others). You represent that Your Contribution submissions include complete details of any third-party license or other restriction (including, but not limited to, related patents and trademarks) of which You are personally aware and which are associated with any part of Your Contributions.</p>
+    <p><strong>6.</strong> You are not expected to provide support for Your Contributions, except to the extent You desire to provide support. You may provide support for free, for a fee, or not at all. UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, YOU PROVIDE YOUR CONTRIBUTIONS ON AN &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.</p>
+    <p><strong>7.</strong> Should You wish to submit work that is not Your original creation, You may submit it to Hazelcast separately from any Contribution, identifying the complete details of its source and of any license or other restriction (including, but not limited to, related patents, trademarks, and license agreements) of which You are personally aware, and conspicuously marking the work as &quot;Submitted on behalf of a third-party: [named here]&quot;.</p>
+    <p><strong>8.</strong> You agree to notify Hazelcast of any facts or circumstances of which You become aware that would make these representations inaccurate in any respect.</p>
+    <p><strong>9.</strong> This Agreement will be governed by and shall be construed in accordance with the laws of the United States and the State of California. ANY DISPUTE REGARDING THE INTERPRETATION, THE CONCLUSION, THE PERFORMANCE OR THE TERMINATION OF THIS AGREEMENT WHICH IS NOT RESOLVED AMICABLY BY THE PARTIES SHALL BE SUBJECT TO THE EXCLUSIVE JURISDICTION OF THE FEDERAL AND STATE COURTS LOCATED IN SANTA CLARA COUNTY, CALIFORNIA. The parties hereby irrevocably waive any and all claims and defenses either might otherwise have in any such action or proceeding in any of such courts based upon any alleged lack of personal jurisdiction, improper venue, forum non conveniens or any similar claim or defense. This Agreement sets forth the entire understanding and agreement between the parties, and supersedes any previous communications, representations or agreements, whether oral or written, regarding the subject matter herein.</p>
   </div>
 
   <form id="cla-form">
-    <label>
-      GitHub Username:
-      <input type="text" id="username" required placeholder="e.g. nishaatr" />
-    </label>
-    <br /><br />
-    <label>
-      <input type="checkbox" id="agree" required />
-      I have read and agree to the Hazelcast CLA.
-    </label>
-    <br /><br />
+    <div class="field">
+      <label class="block" for="username">GitHub Username</label>
+      <input type="text" id="username" name="username" required placeholder="e.g. octocat" />
+      <span class="hint">Enter your exact GitHub handle (without @).</span>
+    </div>
+
+    <div class="field">
+      <label class="block" for="pr_url">Pull Request URL</label>
+      <input
+        type="url"
+        id="pr_url"
+        name="pr_url"
+        required
+        placeholder="https://github.com/hazelcast-sandbox/repo-name/pull/123"
+      />
+      <span class="hint">Must be a pull request in an approved Hazelcast organization opened by your GitHub account.</span>
+    </div>
+
+    <div class="field">
+      <label>
+        <input type="checkbox" id="agree" required />
+        I have read and agree to the Hazelcast Individual Contributor License Agreement.
+      </label>
+    </div>
+
     <button type="submit">Sign CLA</button>
   </form>
 
@@ -34,24 +74,48 @@
 
   <script>
     const LAMBDA_URL = "https://f66lohm6cwpatutkg7bayq4ysy0ihoin.lambda-url.us-east-1.on.aws/";
+
+    const params = new URLSearchParams(window.location.search);
+    const prefillUser = params.get("username");
+    const prefillPrUrl = params.get("pr_url");
+
+    const usernameInput = document.getElementById("username");
+    const prUrlInput = document.getElementById("pr_url");
+    const contextNote = document.getElementById("context-note");
     const form = document.getElementById("cla-form");
     const status = document.getElementById("status");
 
+    if (prefillUser) {
+      usernameInput.value = prefillUser.trim();
+    }
+    if (prefillPrUrl) {
+      prUrlInput.value = prefillPrUrl.trim();
+    }
+    if (prefillUser || prefillPrUrl) {
+      const parts = [];
+      if (prefillUser) parts.push(`User: ${prefillUser.trim()}`);
+      if (prefillPrUrl) parts.push(`PR: ${prefillPrUrl.trim()}`);
+      contextNote.textContent = parts.join(" | ");
+      contextNote.style.display = "block";
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const username = document.getElementById("username").value.trim();
-      status.textContent = "Submitting...";
+      const username = usernameInput.value.trim();
+      const pr_url = prUrlInput.value.trim();
+
+      status.textContent = "Verifying pull request and signing CLA...";
 
       try {
         const res = await fetch(LAMBDA_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username }),
+          body: JSON.stringify({ username, pr_url }),
         });
         const data = await res.json();
         status.textContent = res.ok
-          ? `Signed! Added ${data.username} to the CLA list.`
-          : `Error: ${data.error || "Could not sign"}`;
+          ? `Signed! Added ${data.username || username} to the CLA list.`
+          : `Error: ${data.error || "Could not verify PR or sign CLA"}`;
       } catch (err) {
         status.textContent = `Network error: ${err.message}`;
       }
