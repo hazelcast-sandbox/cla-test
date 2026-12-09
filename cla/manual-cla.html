@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hazelcast CLA - Email Approval</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; color: #1f2328; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 16px; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <pre id="cla-message">Hi there
+
+Thank you for your contributions to Hazelcast and accepting our CLA. Please email cla-approval@hazelcast.com for approval with following details
+
+Name:
+GitHub ID:
+EMail:
+PR:
+
+Regards
+Hazelcast</pre>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const githubId = (params.get("username") || "").trim().replace(/^@/, "");
+    const prUrl = (params.get("pr_url") || "").trim();
+
+    document.getElementById("cla-message").textContent =
+      `Hi there\n\n` +
+      `Thank you for your contributions to Hazelcast and accepting our CLA. Please email cla-approval@hazelcast.com for approval with following details\n\n` +
+      `Name:\n` +
+      `GitHub ID: ${githubId}\n` +
+      `EMail:\n` +
+      `PR: ${prUrl}\n\n` +
+      `Regards\n` +
+      `Hazelcast`;
+  </script>
+</body>
+</html>
